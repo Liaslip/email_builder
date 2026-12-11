@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <title>Конструктор уведомлений · Подписки.Плюс</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="product"><span class="brand-symbol" data-icon="layers" aria-hidden="true"></span><span>Подписки<span class="brand-accent">.Плюс</span></span></div>
+      <span class="top-divider" aria-hidden="true"></span><span class="top-section">Коммуникации</span>
+      <div class="top-actions">
+        <span class="save-status" id="save-status" role="status"></span>
+        <details id="export-menu" class="export-menu">
+          <summary class="button secondary"><span data-icon="download" aria-hidden="true"></span>Экспорт<span data-icon="chevronDown" class="small-icon" aria-hidden="true"></span></summary>
+          <div class="menu-popover">
+            <button type="button" data-action="export-html"><span data-icon="code" aria-hidden="true"></span><span>HTML-шаблон<small>Текущее письмо с переменными</small></span></button>
+            <button type="button" data-action="export-demo"><span data-icon="eye" aria-hidden="true"></span><span>HTML для проверки<small>Текущее письмо с демоданными</small></span></button>
+            <button type="button" data-action="export-json"><span data-icon="download" aria-hidden="true"></span><span>Скачать настройки<small>Все четыре шаблона в JSON</small></span></button>
+            <button type="button" data-action="import-json"><span data-icon="upload" aria-hidden="true"></span><span>Загрузить настройки<small>Восстановить шаблоны из JSON</small></span></button>
+          </div>
+        </details>
+        <button class="button primary" type="button" id="save"><span data-icon="check" aria-hidden="true"></span>Сохранить</button>
+        <input type="file" id="import" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="intro"><h1>Конструктор уведомлений</h1><p>Настройте бренд один раз и проверьте, как выглядят все письма.</p></div>
+    <div class="templates" id="templates" role="tablist" aria-label="Шаблон уведомления"></div>
+    <div class="workspace" id="workspace" role="tabpanel" aria-labelledby="template-reminder">
+      <section class="panel editing" aria-labelledby="edit-heading">
+        <div class="panel-header">
+          <div class="panel-title"><span class="panel-symbol" data-icon="sliders" aria-hidden="true"></span><h2 id="edit-heading">Настройки уведомлений</h2></div>
+          <button type="button" class="icon-button" id="reset" title="Восстановить исходный шаблон" aria-label="Восстановить исходный шаблон"><span data-icon="reset" aria-hidden="true"></span></button>
+        </div>
+        <div class="editor-tabs" id="editor-tabs" role="tablist" aria-label="Настройки уведомлений">
+          <button type="button" role="tab" id="tab-brand" aria-selected="true" aria-controls="editor" data-tab="brand">Бренд</button>
+          <button type="button" role="tab" id="tab-content" aria-selected="false" aria-controls="editor" tabindex="-1" data-tab="content">Текст письма</button>
+          <button type="button" role="tab" id="tab-data" aria-selected="false" aria-controls="editor" tabindex="-1" data-tab="data"><span data-icon="lock" aria-hidden="true"></span>Данные</button>
+        </div>
+        <div class="editor" id="editor" role="tabpanel" aria-labelledby="tab-brand"></div>
+      </section>
+      <section class="panel preview" aria-labelledby="preview-heading">
+        <div class="panel-header">
+          <div class="panel-title"><span class="panel-symbol" data-icon="eye" aria-hidden="true"></span><h2 id="preview-heading">Предпросмотр</h2></div>
+          <div class="device-controls" id="devices" role="group" aria-label="Размер предпросмотра">
+            <button type="button" class="icon-button" data-device="desktop" title="Компьютер" aria-label="Компьютер" aria-pressed="true"><span data-icon="monitor" aria-hidden="true"></span></button>
+            <button type="button" class="icon-button" data-device="mobile" title="Телефон" aria-label="Телефон" aria-pressed="false"><span data-icon="phone" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="preview-area" id="preview-area">
+          <div class="letter" id="letter" data-device="desktop">
+            <div class="envelope">
+              <div class="envelope-icon" data-icon="mail" aria-hidden="true"></div>
+              <div class="envelope-copy"><p class="envelope-subject" id="envelope-subject"></p><p class="envelope-from" id="envelope-from"></p></div>
+              <span class="sample-tag"><span></span>Демоданные</span>
+            </div>
+            <iframe id="mail-preview" title="Пример письма для подписчика" sandbox="allow-same-origin" scrolling="no"></iframe>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="replace-dialog">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-copy"></p>
+      <div class="dialog-actions"><button class="button secondary" value="cancel" autofocus>Отмена</button><button class="button primary" id="dialog-accept" value="confirm"></button></div>
+    </form>
+  </dialog>
+  <div id="notice" class="toast" role="status" hidden></div>
+</body>
+</html>
